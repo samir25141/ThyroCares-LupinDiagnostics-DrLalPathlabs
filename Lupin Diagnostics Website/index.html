@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThyroCare & Lupin Diagnostics</title>
+  <!-- fonts Cormorant garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- AOS CSS -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <!-- Tailwind CSS for React Component -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "primary-soft-rose": "#b76e79",
+            "primary-dark-brown": "#4a3f35",
+            "primary-white": "#fff",
+            "primary-dark-gray": "#333",
+            "secondary-light-pink": "#f9e0e3",
+            "secondary-light-beige": "#f5f0e9",
+            "secondary-off-white": "#fffdfa",
+            "secondary-light-pink-hover": "#e5b8c2",
+            "secondary-dark-rose": "#b44b67",
+            "secondary-darker-rose": "#933a53",
+            "secondary-pale-rose": "#e495a8",
+          },
+          fontFamily: {
+            cormorant: ['"Cormorant Garamond"', "serif"],
+            inter: ['"Inter"', "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+  <script type="importmap">
+      {
+        "imports": {
+          "react": "https://aistudiocdn.com/react@^19.1.1",
+          "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+          "react/": "https://aistudiocdn.com/react@^19.1.1/"
+        }
+      }
+    </script>
+  <style>
+    /* Add this to your style.css or in a style tag */
+    .fading-overlay {
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Removed the ::before and ::after pseudo-elements that created the gradients */
+    /*
+      .fading-overlay::before,
+      .fading-overlay::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        height: 100%;
+        width: 10%;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      .fading-overlay::before {
+        left: 0;
+        background: linear-gradient(to right, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+      }
+
+      .fading-overlay::after {
+        right: 0;
+        background: linear-gradient(to left, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0));
+      }
+      */
+
+    /* Ensure the container for desktop carousel has enough width */
+    .desktop-carousel-container {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .desktop-carousel-inner {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .desktop-carousel-item {
+      flex: 0 0 auto;
+      /* Prevent items from shrinking */
+      width: calc(100% / 6);
+      /* Adjust based on how many items you want visible */
+      padding: 0 10px;
+      /* Spacing between cards */
+      box-sizing: border-box;
+    }
+    
+
+    /* Adjust for smaller desktop screens if needed */
+    @media (max-width: 1200px) {
+      .desktop-carousel-item {
+        width: calc(100% / 4);
+      }
+    }
+
+    @media (max-width: 992px) {
+      .desktop-carousel-item {
+        width: calc(100% / 3);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header>
+    <div class="rahul-container"></div>
+    <nav class="navbar">
+      <div class="logo">
+        <a href="https://maps.app.goo.gl/SKcuXu5U8EzH8JubA"><img src="icons/spa-solid-full (1)pink.png" alt="Nail Polish Icon" class="logo-icon" /></a>
+        <span>ThyroCare & Lupin Diagnostics & <br>Dr Lal Pathlabs </span>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#our-story">Our Story</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#booking">Contact</a></li>
+      </ul>
+      <a href="#booking" class="btn-appointment">Book Appointment</a>
+      <div class="hamburger-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+
+  <section class="hero white-tone" id="home">
+    <div data-aos="fade-right" data-aos-duration="1000">
+      <h1>Complete Diagnostic <br>Solutions — <span>All Tests Under One Roof</span></h1>
+      <p>
+        At our advanced diagnostic laboratory, we provide a full range of blood,<br />urine, and specialized tests using
+        state-of-the-art technology.<br />Our goal is to deliver accurate, reliable, and timely results
+      </p>
+      <a href="#booking" class="btn-primary">Book Your Experience</a>
+    </div>
+  </section>
+  <!-- WhatsApp Button -->
+<a href="https://wa.me/+919693757666" target="_blank" class="whatsapp-button" aria-label="Chat on WhatsApp">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" />
+</a>
+
+
+  <!-- Services Section -->
+
+  <section class="services" id="services">
+    <div class="service-div" data-aos="fade-up" data-aos-duration="1000">
+      <h1>Our Premium <span>Services</span></h1>
+      <p>
+        Your Health, Our Priority — Complete Testing Under One Roof.
+      </p>
+    </div>
+
+    <!-- Container for the React component -->
+
+    <div class="services-container" id="services-container" data-aos="fade-up" data-aos-duration="1000"></div>
+
+    <!-- View More -->
+    <!-- <div class="view-more" data-aos="fade-up" data-aos-duration="1000">
+        <a href="services page.html">View More Services</a>
+      </div> -->
+  </section>
+
+  <!-- Story of excellence -->
+  <section class="history" id="our-story">
+    <div class="history-container">
+      <!-- Left Side Content -->
+      <div class="history-text" data-aos="fade-right" data-aos-duration="1000">
+        <h1>Our Story of <span>Excellence</span></h1>
+        <p>
+          Founded in 2020, ThyroCare & Lupin Diagnostics embarked on a mission to redefine diagnostic excellence with precision, trust, and care. From a single vision to deliver accurate and affordable testing, we have grown into a trusted name in healthcare diagnostics.
+        </p>
+        <p>
+          With a commitment to advanced technology, quality assurance, and patient-centric service, we bring together years of expertise and innovation to ensure every test tells the right story. Our laboratories are equipped with world-class automation and a team of skilled professionals dedicated to providing reliable results — every time.
+        </p>
+        <p>
+          At ThyroCare & Lupin Diagnostics, we don’t just perform tests — we build trust through accuracy, compassion, and excellence.
+        </p>
+
+        <!-- Founder -->
+        <!-- <div class="founder">
+            <img
+              src="https://storage.googleapis.com/uxpilot-auth.appspot.com/avatars/avatar-1.jpg"
+              alt="Founder"
+            />
+            <div>
+              <h3>Emma Thompson</h3>
+              <p>Founder & Lead Therapist</p> -->
+        <!-- Ratings -->
+        <!-- <div class="ratings">⭐⭐⭐⭐⭐</div>
+            </div>
+          </div> -->
+
+        <!-- Stats -->
+        <!-- <div class="stats">
+            <div data-aos="fade-up" data-aos-delay="100">
+              <h2>5+</h2>
+              <p>Years Experience</p>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="200">
+              <h2>2500+</h2>
+              <p>Happy Clients</p>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="300">
+              <h2>30+</h2>
+              <p>Premium Treatments</p>
+            </div>
+          </div> -->
+      </div>
+
+      <!-- Right Side Image -->
+      <div class="history-image" data-aos="fade-left" data-aos-duration="1000">
+        <img src="/cards/spa_room_img_2.png" alt="Spa Room" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery section -->
+  <section class="gallery" id="gallery">
+    <div class="gallery-header" data-aos="fade-up" data-aos-duration="1000">
+      <h1>Experience <span>Serenity</span></h1>
+      <p>
+        Accurate answers, serene peace of mind. Experience serenity in clarity<br />of ThyroCare & Lupin Diagnostics.
+      </p>
+    </div>
+
+    <div class="gallery-slider" data-aos="zoom-in" data-aos-duration="1000">
+      <!-- Slides -->
+      <div class="slide active">
+        <img src="/cards/slider_img_1.png" alt="Spa Interior" />
+        <div class="caption">
+          <h3>ThyroCare & Lupin Diagnostics & Dr Lal Pathlabs</h3>
+          <p>Your health, our precision, your peace..</p>
+        </div>
+      </div>
+
+      <div class="slide">
+          <img src="/gallery/gallery1.png" alt="Massage Room" />
+          <div class="caption">
+            <h3>Gallery 1</h3>
+            <p>ThyroCare & Lupin Diagnostics & Dr Lal Pathlabs</p>
+          </div>
+        </div>
+
+      <div class="slide">
+        <img src="/gallery/gallery2.png" alt="Wellness Area" />
+        <div class="caption">
+          <h3>Gallery 2</h3>
+          <p>ThyroCare & Lupin Diagnostics & Dr Lal Pathlabs</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="/gallery/gallery3.png" alt="Wellness Area" />
+        <div class="caption">
+          <h3>Gallery 3</h3>
+          <p>ThyroCare & Lupin Diagnostics & Dr Lal Pathlabs</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="/gallery/gallery4.png" alt="Wellness Area" />
+        <div class="caption">
+          <h3>Gallery 4</h3>
+          <p>ThyroCare & Lupin Diagnostics & Dr Lal Pathlabs</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="/gallery/gallery5.png" alt="Wellness Area" />
+        <div class="caption">
+          <h3>Gallery 5</h3>
+          <p>ThyroCare & Lupin Diagnostics & Dr Lal Pathlabs</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="/gallery/gallery6.png" alt="Wellness Area" />
+        <div class="caption">
+          <h3>Gallery 6</h3>
+          <p>ThyroCare & Lupin Diagnostics & Dr Lal Pathlabs</p>
+        </div>
+      </div>
+
+      <div class="slide">
+        <!-- demo image link : https://storage.googleapis.com/uxpilot-auth.appspot.com/8487221001-e439605eb822ff712ffa.png -->
+        <img src="/cards/slider7.png" alt="Premium Products" />
+        <div class="caption">
+          <h3>Advanced Technology</h3>
+          <p>We use only the best technology for better result.</p>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <button class="prev">&#10094;</button>
+      <button class="next">&#10095;</button>
+
+      <!-- Dots -->
+      <div class="dots"></div>
+    </div>
+  </section>
+
+  <!-- testimonial section -->
+  <section class="testimonial">
+    <div class="testimonial-header" data-aos="fade-up" data-aos-duration="1000">
+      <h2>Client <span>Experiences</span></h2>
+      <p>Discover what our client have to say about their time at ThyroCare & Lupin Diagnostics.</p>
+    </div>
+
+    <div class="testimonial-grid">
+      <!-- Card 1 -->
+      <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="quote-icon">"</div>
+        <p>
+          "Excellent service! The staff was professional, and I received my blood test report within a few hours. Truly impressed with the accuracy and care ThyroCare & Lupin Diagnostics provide!
+          "
+        </p>
+        <div class="testimonial-footer">
+          <img src="https://i.pravatar.cc/50?img=20" alt="Sarah Johnson" />
+          <div>
+            <h4>Muskan Parween</h4>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="quote-icon">"</div>
+        <p>
+          "Very hygienic and well-managed lab. The technicians were polite, and the home sample collection was super convenient. Highly recommend for all kinds of diagnostic tests!"
+        </p>
+        <div class="testimonial-footer">
+          <img src="https://media.licdn.com/dms/image/v2/D5603AQFoN_mm4L12GA/profile-displayphoto-crop_800_800/B56ZlSa_U2HcAI-/0/1758024433192?e=1762992000&v=beta&t=oB45IseOWcaN8A0tFrTFkj50DvRAFulLBsuccmkHmvI" alt="Rebecca Thompson" />
+          <div>
+            <h4>Mohammad Samir</h4>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="testimonial-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="quote-icon">"</div>
+        <p>
+          "I’ve been using ThyroCare & Lupin Diagnostics since 2021, and their service has always been top-notch. Reliable reports and quick support make them my go-to lab!"
+        </p>
+        <div class="testimonial-footer">
+          <img src="https://i.pravatar.cc/50?img=5" alt="Jennifer Miller" />
+          <div>
+            <h4>Priya Sharma</h4>
+            <div class="stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking Section -->
+  <section class="Booking" id="booking">
+    <div class="container">
+      <div class="booking-wrapper">
+        <!-- Left Column -->
+        <div class="booking-info" data-aos="fade-right" data-aos-duration="1000">
+          <h2>Book Your <span>Appointment</span></h2>
+          <p>
+            Reserve your time of tranquility with us. Our team is ready to
+            create a personalized experience tailored to your needs.
+          </p>
+
+          <div class="hours-box">
+            <h3>Opening Hours</h3>
+            <ul>
+              <li>
+                <span>Monday - Saturday</span> <span>8:00 AM - 8:00 PM</span>
+              </li>
+              <li>
+                <span>Sunday & Holiday</span> <span>8:00 AM - 3:00 PM</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="contact-info">
+            <h3>Contact Information</h3>
+
+            <a href="https://maps.app.goo.gl/SKcuXu5U8EzH8JubA">
+            <p>
+              <svg height="17px" width="17px" version="1.0" id="Layer_1" xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 64 64" enable-background="new 0 0 64 64"
+                xml:space="preserve" fill="#000000">
+                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                <g id="SVGRepo_iconCarrier">
+                  <path fill="#b86e79"
+                    d="M32,0C18.746,0,8,10.746,8,24c0,5.219,1.711,10.008,4.555,13.93c0.051,0.094,0.059,0.199,0.117,0.289l16,24 C29.414,63.332,30.664,64,32,64s2.586-0.668,3.328-1.781l16-24c0.059-0.09,0.066-0.195,0.117-0.289C54.289,34.008,56,29.219,56,24 C56,10.746,45.254,0,32,0z M32,32c-4.418,0-8-3.582-8-8s3.582-8,8-8s8,3.582,8,8S36.418,32,32,32z">
+                  </path>
+                </g>
+              </svg>
+              RR Plaza, Opposite Santusti Apart, Near Karbala Chowk, Opp Santushti Apartment, Church Road, Karbala
+              Chowk-834001
+            </p>
+            </a>
+            <p>
+              <svg height="17px" width="17px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                <g id="SVGRepo_iconCarrier">
+                  <path
+                    d="M16.5562 12.9062L16.1007 13.359C16.1007 13.359 15.0181 14.4355 12.0631 11.4972C9.10812 8.55901 10.1907 7.48257 10.1907 7.48257L10.4775 7.19738C11.1841 6.49484 11.2507 5.36691 10.6342 4.54348L9.37326 2.85908C8.61028 1.83992 7.13596 1.70529 6.26145 2.57483L4.69185 4.13552C4.25823 4.56668 3.96765 5.12559 4.00289 5.74561C4.09304 7.33182 4.81071 10.7447 8.81536 14.7266C13.0621 18.9492 17.0468 19.117 18.6763 18.9651C19.1917 18.9171 19.6399 18.6546 20.0011 18.2954L21.4217 16.883C22.3806 15.9295 22.1102 14.2949 20.8833 13.628L18.9728 12.5894C18.1672 12.1515 17.1858 12.2801 16.5562 12.9062Z"
+                    fill="#b86e79"></path>
+                </g>
+              </svg>
+              +91-9431550812
+            </p>
+            <p>
+              <svg height="17px" width="17px" version="1.1" id="_x32_" xmlns="http://www.w3.org/2000/svg"
+                xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512" xml:space="preserve" fill="#000000">
+                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                <g id="SVGRepo_iconCarrier">
+                  <style type="text/css">
+                    .st0 {
+                      fill: #b86e79;
+                    }
+                  </style>
+                  <g>
+                    <path class="st0"
+                      d="M496.563,68.828H15.438C6.922,68.828,0,75.75,0,84.281v30.391l256,171.547l256-171.563V84.281 C512,75.75,505.078,68.828,496.563,68.828z">
+                    </path>
+                    <path class="st0"
+                      d="M0,178.016v203.391c0,34.125,27.641,61.766,61.781,61.766h388.438c34.141,0,61.781-27.641,61.781-61.766V178 L256,349.563L0,178.016z">
+                    </path>
+                  </g>
+                </g>
+              </svg>
+              Oceanmedical305@gmail.com
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column -->
+        <div class="booking-form" data-aos="fade-left" data-aos-duration="1000">
+          <h3>Schedule Your Visit</h3>
+          <form action="https://api.web3forms.com/submit" method="post">
+            <!-- my access token @indrajit  -->
+            <!-- <input
+                type="hidden"
+                name="access_key"
+                value="eae2e12d-afaf-4364-ac51-fa1d6529d71f" 
+                /> -->
+            <!-- Owner access token  -->
+            <input type="hidden" name="access_key" value="fb052253-de32-476b-8350-8dc88b7c26e3" />
+
+            <input type="text" name="fullname" placeholder="Full Name" required />
+            <input type="email" name="email" placeholder="Email Address" required />
+            <input type="tel" name="phone" placeholder="Phone Number" required />
+
+            <select name="service" required>
+              <option value="">Select a service</option>
+              <option>Blood Tets</option>
+              <option>Urine Test</option>
+              <option>Plasma Test</option>
+              <option>Swab Test</option>
+              <option>Stool Test</option>
+              <option>others</option>
+            </select>
+
+            <div class="date-time">
+              <input type="date" name="date" required />
+              <select name="time" required>
+                <option value="">Select time</option>
+                <option>09:00 AM</option>
+                <option>12:00 PM</option>
+                <option>2:00 PM</option>
+                <option>4:00 PM</option>
+                <option>6:00 PM</option>
+              </select>
+            </div>
+
+            <textarea name="requests" rows="4" placeholder="Any special requests or notes..."></textarea>
+
+            <button type="submit" class="btn">Book Appointment</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="footer">
+    <div class="container footer-wrapper">
+      <!-- Column 1 -->
+      <div class="footer-col">
+        <h2 class="logo"><span>ThyroCare & Lupin Diagnostics & Dr Lal Pathlabs </span></h2>
+        <p>
+          Complete Diagnostic
+          Solutions — All Tests Under One Roof
+        </p>
+        <div class="social-icons">
+          <!-- facebook -->
+          <a href="https://www.facebook.com/Drx.Shahfahad.Sabir"><svg width="16px" height="16px"
+              viewBox="-5 0 20 20" version="1.1" xmlns="http://www.w3.org/2000/svg"
+              xmlns:xlink="http://www.w3.org/1999/xlink" fill="#000000">
+              <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+              <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+              <g id="SVGRepo_iconCarrier">
+                <title>facebook [#176]</title>
+                <desc>Created with Sketch.</desc>
+                <defs></defs>
+                <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                  <g id="Dribbble-Light-Preview" transform="translate(-385.000000, -7399.000000)" fill="#b86e79">
+                    <g id="icons" transform="translate(56.000000, 160.000000)">
+                      <path
+                        d="M335.821282,7259 L335.821282,7250 L338.553693,7250 L339,7246 L335.821282,7246 L335.821282,7244.052 C335.821282,7243.022 335.847593,7242 337.286884,7242 L338.744689,7242 L338.744689,7239.14 C338.744689,7239.097 337.492497,7239 336.225687,7239 C333.580004,7239 331.923407,7240.657 331.923407,7243.7 L331.923407,7246 L329,7246 L329,7250 L331.923407,7250 L331.923407,7259 L335.821282,7259 Z"
+                        id="facebook-[#176]"></path>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </svg></a>
+          <!-- instagram -->
+          <a href="https://www.instagram.com/drx.shahfahad.sabir/"><svg width="17px" height="17px" viewBox="0 0 24 24"
+              fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+              <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+              <g id="SVGRepo_iconCarrier">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M12 18C15.3137 18 18 15.3137 18 12C18 8.68629 15.3137 6 12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18ZM12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z"
+                  fill="#b86e79"></path>
+                <path
+                  d="M18 5C17.4477 5 17 5.44772 17 6C17 6.55228 17.4477 7 18 7C18.5523 7 19 6.55228 19 6C19 5.44772 18.5523 5 18 5Z"
+                  fill="#b86e79"></path>
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M1.65396 4.27606C1 5.55953 1 7.23969 1 10.6V13.4C1 16.7603 1 18.4405 1.65396 19.7239C2.2292 20.8529 3.14708 21.7708 4.27606 22.346C5.55953 23 7.23969 23 10.6 23H13.4C16.7603 23 18.4405 23 19.7239 22.346C20.8529 21.7708 21.7708 20.8529 22.346 19.7239C23 18.4405 23 16.7603 23 13.4V10.6C23 7.23969 23 5.55953 22.346 4.27606C21.7708 3.14708 20.8529 2.2292 19.7239 1.65396C18.4405 1 16.7603 1 13.4 1H10.6C7.23969 1 5.55953 1 4.27606 1.65396C3.14708 2.2292 2.2292 3.14708 1.65396 4.27606ZM13.4 3H10.6C8.88684 3 7.72225 3.00156 6.82208 3.0751C5.94524 3.14674 5.49684 3.27659 5.18404 3.43597C4.43139 3.81947 3.81947 4.43139 3.43597 5.18404C3.27659 5.49684 3.14674 5.94524 3.0751 6.82208C3.00156 7.72225 3 8.88684 3 10.6V13.4C3 15.1132 3.00156 16.2777 3.0751 17.1779C3.14674 18.0548 3.27659 18.5032 3.43597 18.816C3.81947 19.5686 4.43139 20.1805 5.18404 20.564C5.49684 20.7234 5.94524 20.8533 6.82208 20.9249C7.72225 20.9984 8.88684 21 10.6 21H13.4C15.1132 21 16.2777 20.9984 17.1779 20.9249C18.0548 20.8533 18.5032 20.7234 18.816 20.564C19.5686 20.1805 20.1805 19.5686 20.564 18.816C20.7234 18.5032 20.8533 18.0548 20.9249 17.1779C20.9984 16.2777 21 15.1132 21 13.4V10.6C21 8.88684 20.9984 7.72225 20.9249 6.82208C20.8533 5.94524 20.7234 5.49684 20.564 5.18404C20.1805 4.43139 19.5686 3.81947 18.816 3.43597C18.5032 3.27659 18.0548 3.14674 17.1779 3.0751C16.2777 3.00156 15.1132 3 13.4 3Z"
+                  fill="#b86e79"></path>
+              </g>
+            </svg></a>
+        </div>
+      </div>
+
+      <!-- Column 2 -->
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#our-story">Our Story</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#booking">Book Appointment</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3 -->
+      <div class="footer-col">
+        <h3>Our Services</h3>
+        <ul>
+          <li>
+            <a href="/pages/plasma_test.html">Plasma Test</a>
+          </li>
+          <li><a href="/pages/stool_test.html">Stool Test</a></li>
+          <li><a href="/pages/blood_test.html">Blood Test</a></li>
+          <li><a href="/pages/swab_test.html">SwabTest</a></li>
+          <li>
+            <a href="/pages/urine_test.html">Urine Test</a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Column 4 -->
+      <div class="footer-col">
+        <h3>Contact Us</h3>
+        <a href="https://maps.app.goo.gl/SKcuXu5U8EzH8JubA">
+        <p>
+          <svg width="16px" height="16px" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+            <g id="SVGRepo_iconCarrier">
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M3.37892 10.2236L8 16L12.6211 10.2236C13.5137 9.10788 14 7.72154 14 6.29266V6C14 2.68629 11.3137 0 8 0C4.68629 0 2 2.68629 2 6V6.29266C2 7.72154 2.4863 9.10788 3.37892 10.2236ZM8 8C9.10457 8 10 7.10457 10 6C10 4.89543 9.10457 4 8 4C6.89543 4 6 4.89543 6 6C6 7.10457 6.89543 8 8 8Z"
+                fill="#b86e79"></path>
+            </g>
+          </svg>
+          RR Plaza, Opposite Santusti Apart, Near Karbala Chowk, Opp Santushti Apartment, Church Road, Karbala
+              Chowk-834001
+        </p>
+        </a>
+        <p>
+          <svg width="16px" height="16px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+            <g id="SVGRepo_iconCarrier">
+              <path
+                d="M16.5562 12.9062L16.1007 13.359C16.1007 13.359 15.0181 14.4355 12.0631 11.4972C9.10812 8.55901 10.1907 7.48257 10.1907 7.48257L10.4775 7.19738C11.1841 6.49484 11.2507 5.36691 10.6342 4.54348L9.37326 2.85908C8.61028 1.83992 7.13596 1.70529 6.26145 2.57483L4.69185 4.13552C4.25823 4.56668 3.96765 5.12559 4.00289 5.74561C4.09304 7.33182 4.81071 10.7447 8.81536 14.7266C13.0621 18.9492 17.0468 19.117 18.6763 18.9651C19.1917 18.9171 19.6399 18.6546 20.0011 18.2954L21.4217 16.883C22.3806 15.9295 22.1102 14.2949 20.8833 13.628L18.9728 12.5894C18.1672 12.1515 17.1858 12.2801 16.5562 12.9062Z"
+                fill="#b86e79"></path>
+            </g>
+          </svg>
+          +91-9431550812
+        </p>
+        <p>
+          <svg width="16px" height="16px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+            <g id="SVGRepo_iconCarrier">
+              <path
+                d="M1.60175 4.20114C2.14997 3.47258 3.02158 3 4 3H20C20.9784 3 21.85 3.47258 22.3982 4.20113L12 11.7635L1.60175 4.20114Z"
+                fill="#b86e79"></path>
+              <path
+                d="M1 6.2365V18C1 19.6523 2.34772 21 4 21H20C21.6523 21 23 19.6523 23 18V6.23649L13.1763 13.381C12.475 13.891 11.525 13.891 10.8237 13.381L1 6.2365Z"
+                fill="#b86e79"></path>
+            </g>
+          </svg>
+          Oceanmedical305@gmail.com
+        </p>
+        <p>
+          <svg width="16px" height="16px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+            <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+            <g id="SVGRepo_iconCarrier">
+              <path
+                d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z"
+                fill="#b86e79"></path>
+              <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M12 7.25C12.4142 7.25 12.75 7.58579 12.75 8V11.6893L15.0303 13.9697C15.3232 14.2626 15.3232 14.7374 15.0303 15.0303C14.7374 15.3232 14.2626 15.3232 13.9697 15.0303L11.4697 12.5303C11.329 12.3897 11.25 12.1989 11.25 12V8C11.25 7.58579 11.5858 7.25 12 7.25Z"
+                fill="white"></path>
+            </g>
+          </svg>
+          Mon-Fri: 9am - 9:30pm<br />Sat-10am - 9pm<br />Sun & Holiday: 10am
+          - 5pm
+        </p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>ThyroCare & Lupin Diagnostics & Dr Lal Pathlabs © All rights reserved.<br>(Ocean Medical Agencies)<br> <a href="https://mdsamirportfolio.netlify.app/">Website Developed by Md Samir</p>
+    </div>
+  </footer>
+
+  <!-- React Scripts -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+  <!-- React Component for Services Section -->
+
+  <script type="text/babel">
+    const { useState, useRef, useCallback, useEffect } = React;
+
+    const servicesData = [
+      {
+        title: "Plasma Test",
+        imageUrl: "cards/exfol treat c.png",
+        link: "pages/plasma_test.html",
+      },
+      {
+        title: "Stool Test",
+        imageUrl: "cards/massage c.png",
+        link: "pages/stool_test.html",
+      },
+      {
+        title: "Blood Test",
+        imageUrl: "cards/waxing c.png",
+        link: "pages/blood_test.html",
+      },
+      {
+        title: "Swab Test",
+        imageUrl: "cards/lashes c.png",
+        link: "pages/swab_test.html",
+      },
+      {
+        title: "Urine Test",
+        imageUrl: "cards/korean c.png",
+        link: "pages/urine_test.html",
+      },
+    ];
+
+    const ServiceCard = ({ service }) => (
+      <a href={service.link} className="service-card">
+        <div className="avatar image-wrap">
+          <img
+            src={service.imageUrl}
+            alt={service.title}
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <p className="title">{service.title}</p>
+      </a>
+    );
+
+    const ServicesGrid = () => {
+      const [currentIndex, setCurrentIndex] = useState(0); // Start from 0 for continuous loop
+      const dragStartX = useRef(0);
+      const containerRef = useRef(null);
+      const isDragging = useRef(false);
+      const intervalRef = useRef(null);
+
+      const startAutoScroll = useCallback(() => {
+        intervalRef.current = setInterval(() => {
+          setCurrentIndex(
+            (prevIndex) => (prevIndex + 1) % servicesData.length
+          );
+        }, 3000); // Change card every 3 seconds
+      }, []);
+
+      const stopAutoScroll = useCallback(() => {
+        if (intervalRef.current) {
+          clearInterval(intervalRef.current);
+        }
+      }, []);
+
+      useEffect(() => {
+        startAutoScroll();
+        return () => stopAutoScroll();
+      }, [startAutoScroll, stopAutoScroll]);
+
+      const handleDragStart = useCallback(
+        (x) => {
+          stopAutoScroll(); // Stop auto-scroll on drag start
+          isDragging.current = true;
+          dragStartX.current = x;
+          if (containerRef.current) {
+            containerRef.current.style.transition = "none";
+            containerRef.current.style.cursor = "grabbing";
+          }
+        },
+        [stopAutoScroll]
+      );
+
+      const handleDragMove = useCallback((x) => {
+        if (!isDragging.current || !containerRef.current) return;
+        const diff = dragStartX.current - x;
+        containerRef.current.style.transform = `translateX(${-diff}px)`;
+      }, []);
+
+      const handleDragEnd = useCallback(
+        (x) => {
+          if (!isDragging.current) return;
+          isDragging.current = false;
+
+          if (containerRef.current) {
+            containerRef.current.style.transition = "transform 0.2s ease-out";
+            containerRef.current.style.transform = "translateX(0)";
+            containerRef.current.style.cursor = "grab";
+          }
+
+          const threshold = 50;
+          const moved = dragStartX.current - x;
+
+          if (moved > threshold) {
+            setCurrentIndex(
+              (prevIndex) => (prevIndex + 1) % servicesData.length
+            );
+          } else if (moved < -threshold) {
+            setCurrentIndex(
+              (prevIndex) =>
+                (prevIndex - 1 + servicesData.length) % servicesData.length
+            );
+          }
+          startAutoScroll(); // Resume auto-scroll after drag end
+        },
+        [startAutoScroll]
+      );
+
+      const handleTouchStart = useCallback(
+        (e) => handleDragStart(e.targetTouches[0].clientX),
+        [handleDragStart]
+      );
+      const handleTouchMove = useCallback(
+        (e) => handleDragMove(e.targetTouches[0].clientX),
+        [handleDragMove]
+      );
+      const handleTouchEnd = useCallback(
+        (e) => handleDragEnd(e.changedTouches[0].clientX),
+        [handleDragEnd]
+      );
+      const handleMouseDown = useCallback(
+        (e) => {
+          e.preventDefault();
+          handleDragStart(e.clientX);
+        },
+        [handleDragStart]
+      );
+      const handleMouseMove = useCallback(
+        (e) => handleDragMove(e.clientX),
+        [handleDragMove]
+      );
+      const handleMouseUp = useCallback(
+        (e) => handleDragEnd(e.clientX),
+        [handleDragEnd]
+      );
+      const handleMouseLeave = useCallback(
+        (e) => {
+          if (isDragging.current) {
+            handleDragEnd(e.clientX);
+          }
+        },
+        [handleDragEnd]
+      );
+
+      // For mobile carousel view
+      const getMobileCardStyle = (index) => {
+        const totalItems = servicesData.length;
+        let offset = index - currentIndex;
+        if (offset > totalItems / 2) offset -= totalItems;
+        else if (offset < -totalItems / 2) offset += totalItems;
+
+        const isVisible = Math.abs(offset) <= 1;
+        const baseCenter = "translate(-50%, -50%)";
+
+        if (!isVisible) {
+          return {
+            transform: `${baseCenter} translateX(${offset > 0 ? 150 : -150
+              }%) scale(0.5)`,
+            opacity: 0,
+            zIndex: -1,
+            visibility: "hidden",
+            transition:
+              "transform 0.5s ease-out, opacity 0.5s ease-out, visibility 0.5s",
+          };
+        }
+
+        const scale = offset === 0 ? "scale(1)" : "scale(0.75)";
+        const opacity = offset === 0 ? 1 : 0.4;
+        const zIndex = offset === 0 ? 10 : 0;
+        const translateX =
+          offset === 0 ? "translateX(0)" : `translateX(${offset * 70}%)`;
+
+        return {
+          transform: `${baseCenter} ${translateX} ${scale}`,
+          opacity,
+          zIndex,
+          transition: "transform 0.5s ease-out, opacity 0.5s ease-out",
+          visibility: "visible",
+        };
+      };
+
+      // For desktop auto-moving ticker
+      const getDesktopCarouselTransform = () => {
+        // Calculate the width of one item including padding
+        const itemWidth = containerRef.current
+          ? containerRef.current.querySelector(".desktop-carousel-item")
+            .offsetWidth
+          : 0;
+        // We want to show a continuous loop, so we'll duplicate items
+        // The transform will shift by one item's width
+        return `translateX(-${currentIndex * itemWidth}px)`;
+      };
+
+      return (
+        <React.Fragment>
+          {/* Mobile Carousel View */}
+          <div
+            className="md:hidden relative h-[400px] flex items-center justify-center cursor-grab select-none"
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            onTouchEnd={handleTouchEnd}
+            onMouseDown={handleMouseDown}
+            onMouseMove={handleMouseMove}
+            onMouseUp={handleMouseUp}
+            onMouseLeave={handleMouseLeave}
+          >
+            <div
+              ref={containerRef}
+              className="relative w-full h-full overflow-hidden"
+            >
+              {servicesData.map((service, idx) => (
+                <div
+                  key={idx}
+                  className="absolute w-[200px] h-[350px] top-1/2 left-1/2"
+                  style={getMobileCardStyle(idx)}
+                >
+                  <ServiceCard service={service} />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Desktop Auto-Moving Ticker View */}
+          <div
+            className="hidden md:block desktop-carousel-container"
+            onMouseEnter={stopAutoScroll}
+            onMouseLeave={startAutoScroll}
+          >
+            <div
+              ref={containerRef}
+              className="desktop-carousel-inner"
+              style={{ transform: getDesktopCarouselTransform() }}
+            >
+              {/* Duplicate items to create a seamless loop effect */}
+              {[...servicesData, ...servicesData].map((service, index) => (
+                <div key={index} className="desktop-carousel-item">
+                  <ServiceCard service={service} />
+                </div>
+              ))}
+            </div>
+          </div>
+        </React.Fragment>
+      );
+    };
+
+    const domContainer = document.querySelector("#services-container");
+    const root = ReactDOM.createRoot(domContainer);
+    root.render(<ServicesGrid />);
+  </script>
+
+  <script src="app.js"></script>
+  <!-- AOS JS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+</body>
+
+</html>
